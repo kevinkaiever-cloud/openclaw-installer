@@ -38,6 +38,25 @@ cd openclaw
 - **控制面板**: http://127.0.0.1:18789
 - **DeepSeek 配置**: 参考 openclaw 项目中的 `DEEPSEEK-SETUP.md`
 
+## 上传到 GitHub（维护者）
+
+上传安装包到 https://github.com/kevinkaiever-cloud/openclaw-installer：
+
+**方式一：使用 Personal Access Token（推荐）**
+
+1. 在 https://github.com/settings/tokens 创建 Token，勾选 `repo` 权限
+2. 运行：
+   ```powershell
+   $env:GITHUB_TOKEN = "ghp_你的Token"
+   .\完成上传.ps1
+   ```
+
+**方式二：使用 gh CLI 浏览器登录**
+
+1. 双击 `完成上传.bat`
+2. 在浏览器中完成 GitHub 认证
+3. 脚本会自动创建仓库并推送
+
 ## 仓库
 
 - 安装程序: https://github.com/kevinkaiever-cloud/openclaw-installer

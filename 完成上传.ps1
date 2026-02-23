@@ -3,8 +3,7 @@
 # 可选: 设置 $env:GITHUB_TOKEN 后运行，可跳过浏览器登录
 
 $ErrorActionPreference = "Stop"
-$ghPath = "C:\Users\Administrator\gh\bin"
-$env:Path = "$ghPath;" + $env:Path
+$ghExe = "C:\Users\Administrator\gh\bin\gh.exe"
 
 Write-Host "=== OpenClaw 安装包上传到 GitHub ===" -ForegroundColor Cyan
 
@@ -20,7 +19,7 @@ if ($env:GITHUB_TOKEN) {
             -Body (@{name="openclaw-installer"; private=$false} | ConvertTo-Json) -ContentType "application/json"
         Write-Host "仓库已创建。" -ForegroundColor Green
     } catch {
-        if ($_.Exception.Response.StatusCode -eq 422) { Write-Host "仓库可能已存在。" -ForegroundColor Yellow }
+        if ($_.Exception.Response.StatusCode.value__ -eq 422) { Write-Host "Repo may already exist." -ForegroundColor Yellow }
         else { throw }
     }
     git remote remove origin 2>$null
@@ -33,14 +32,14 @@ if ($env:GITHUB_TOKEN) {
 
 # 使用 gh CLI
 Write-Host "`n[1/4] 检查 GitHub 登录..." -ForegroundColor Yellow
-if ((gh auth status 2>&1) -match "not logged") {
+if ((& $ghExe auth status 2>&1) -match "not logged") {
     Write-Host "未登录。即将打开浏览器，请完成认证。" -ForegroundColor Yellow
     Start-Process "https://github.com/login/device"
-    gh auth login -p https -h github.com -w
+    & $ghExe auth login -p https -h github.com -w
 }
 
 Write-Host "`n[2/4] 创建仓库并推送..." -ForegroundColor Yellow
-gh repo create kevinkaiever-cloud/openclaw-installer --public --source=. --remote=origin --push 2>$null
+& $ghExe repo create kevinkaiever-cloud/openclaw-installer --public --source=. --remote=origin --push 2>$null
 if ($LASTEXITCODE -eq 0) {
     Write-Host "`n上传完成！" -ForegroundColor Green
     exit 0
